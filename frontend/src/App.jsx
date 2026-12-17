@@ -28,6 +28,7 @@ function App() {
     fetchLinks();
   }, []);
 
+
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -49,7 +50,11 @@ function App() {
       );
 
       if (!response.ok) {
-        throw new Error("Não foi possível cadastrar o link.");
+        const errorData = await response.json();
+
+        throw new Error(
+          errorData.error || "Erro ao cadastrar link."
+        );
       }
 
       const data = await response.json();
@@ -59,10 +64,13 @@ function App() {
       setTitle("");
       setUrl("");
 
+      console.log("Link cadastrado!");
+
     } catch (error) {
-      console.error("Erro ao cadastrar:", error);
+      console.error("Erro no cadastro:", error.message);
     }
   }
+
 
   const lastLink = links[links.length - 1];
 
